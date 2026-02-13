@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lachlan Reads Files</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: red;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    #countdown {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+    }
+
+    .scare {
+      color: lime;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lachlan Reads Files</h1>
+  <div id="countdown">Loading...</div>
+
+  <script>
+    // Get 7:00 PM tomorrow in NZ time
+    function getNZTargetTime() {
+      const now = new Date();
+      const nzNow = new Date(
+        now.toLocaleString("en-US", { timeZone: "Pacific/Auckland" })
+      );
+      const target = new Date(nzNow);
+      target.setDate(nzNow.getDate() + 1);
+      target.setHours(19, 0, 0, 0);
+      return target;
+    }
+
+    const targetTime = getNZTargetTime();
+    let triggered = false;
+
+    function updateCountdown() {
+      const now = new Date();
+      const nzNow = new Date(
+        now.toLocaleString("en-US", { timeZone: "Pacific/Auckland" })
+      );
+      const diff = targetTime - nzNow;
+
+      if (diff <= 0 && !triggered) {
+        triggered = true;
+        triggerScare();
+        return;
+      }
+
+      if (diff > 0) {
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").textContent =
+          `${hours}h ${minutes}m ${seconds}s`;
+      }
+    }
+
+    function triggerScare() {
+      document.body.className = "scare";
+      document.body.innerHTML = `
+        <h1>CAMERA ACCESS GRANTED</h1>
+        <p>Device: SAMSUNG ANDROID</p>
+        <p>Status: LIVE FEED ACTIVE</p>
+        <p id="upload">Uploading files...</p>
+      `;
+
+      setInterval(() => {
+        const dots = ".".repeat(Math.floor(Math.random() * 5) + 1);
+        document.getElementById("upload").textContent =
+          "Uploading files" + dots;
+      }, 500);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
